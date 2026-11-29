@@ -178,6 +178,20 @@ body[data-cargo="tec"] .ob[data-of="enf"]:hover,body[data-cargo="enf"] .ob[data-
 .fc.err label{border-color:#B42318}
 .form-amostra .cta{width:100%}
 .bar .cta{white-space:nowrap}
+.rec{padding-top:56px;padding-bottom:8px}
+.recg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+.recg>div{background:#fff;border:1px solid #E1E6F2;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.recg .ri{font-size:34px;line-height:1}
+.recg h3{margin:4px 0 0;font-size:20px;line-height:1.2}
+.recg p{margin:0;color:#3B4568;font-size:16px}
+.reco{margin-top:16px;background:#FFF6D6;border:1.5px solid #FFC727;border-radius:16px;padding:14px 18px;font-size:16px;color:#0B1747}
+.plt{margin:8px auto 0;background:#0B1747;color:#fff;border-radius:24px;padding:28px 24px;display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.plt h2{margin:0 0 6px;font-size:clamp(22px,2.8vw,30px);line-height:1.15}
+.plt p{margin:0;color:#DCE3FF;font-size:16px}
+.plt ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;flex:1 1 300px}
+.plt li{background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;font-size:16px}
+.plt>div{flex:1 1 320px;min-width:0}
+.inc{display:block;margin-top:10px;font-size:14px;color:#3B4568;background:#F3F5FC;border-radius:12px;padding:10px 12px}
 </style>
 <!-- Meta Pixel + Microsoft Clarity -->
 <script>
@@ -195,9 +209,9 @@ clarity('set','cargo','Enfermagem');
 <!-- HERO -->
 <div class="hero"><div class="w hero-row">
 <div class="hero-l">
-<div class="tags"><span>Concurso Prefeitura de Birigui-SP</span><span class="o">Prova em 14/02/2027</span></div>
+<div class="tags"><span>Concurso Prefeitura de Birigui-SP</span><span class="o">Inscrições até 10/12</span><span class="o">Prova em 14/02/2027</span></div>
 <h1>Pare de estudar no escuro.<span class="h1s">O app te mostra o que a <b>banca ACCESS</b> cobra para a <b>Enfermagem</b> de Birigui.</span></h1>
-<p class="sub">Um app que te diz o que estudar, na ordem do que mais cai, + a <b>apostila completa</b> do edital para baixar e imprimir. Tem kit para <b>Técnico(a) em Enfermagem</b> e para <b>Enfermeiro(a)</b>, 30h e ESF.</p>
+<p class="sub">Um app que te diz o que estudar, na ordem do que mais cai, + a <b>apostila completa</b> do edital para baixar e imprimir. Dá para estudar <b>10 minutinhos no intervalo do plantão</b>. Tem kit para <b>Técnico(a) em Enfermagem</b> e para <b>Enfermeiro(a)</b>, 30h e ESF.</p>
 <div class="pick" id="pick">
 <b>Escolha o seu cargo:</b>
 <small>Cada kit tem o conteúdo e as questões do edital do seu cargo.</small>
@@ -221,6 +235,18 @@ clarity('set','cargo','Enfermagem');
 <div class="vsl-cta" id="vslc"><a href="#pick" class="cta">Escolher meu kit ›</a><small>🔒 Garantia de 7 dias: se não gostar, devolvemos 100%</small></div>
 </div></div>
 </div></div>
+<!-- O QUE VOCÊ RECEBE -->
+<div class="w rec">
+<span class="eb">O que vem no kit</span>
+<h2 class="t">Você leva o app <u>e</u> a apostila em PDF</h2>
+<p class="l">Não é só um simulado. É tudo o que você precisa para estudar para a Enfermagem de Birigui, num lugar só.</p>
+<div class="recg">
+<div><span class="ri">📱</span><h3>App de estudo</h3><p>Resumo de cada assunto na ordem do que mais cai e as questões reais da banca ACCESS, corrigidas e comentadas. Funciona no celular e no computador, sem instalar nada.</p></div>
+<div><span class="ri">📄</span><h3>Apostila e caderno em PDF</h3><p>Para quem gosta de estudar no papel: baixe e imprima a apostila completa e o caderno de questões com gabarito comentado.</p></div>
+<div><span class="ri">🎁</span><h3>Bônus da reta final</h3><p>Edital verticalizado para marcar o que já estudou e um roteiro para a última semana e o dia da prova.</p></div>
+</div>
+<div class="reco">✅ <b>Tudo isso já está incluído no preço do kit.</b> Paga uma vez e o acesso é seu para sempre, inclusive se o edital mudar.</div>
+</div>
 <!-- APP -->
 <div class="w app">
 <span class="eb">Por que app + apostila</span>
@@ -234,6 +260,15 @@ clarity('set','cargo','Enfermagem');
 </div>
 <div class="mini"><span>📊 Progresso por matéria</span><span>📝 Simulado no formato da prova</span><span>📱 Celular e computador, sem instalar</span><span>🔥 Sequência de dias e conquistas</span></div>
 </div>
+<!-- PLANTÃO -->
+<div class="w" style="padding-bottom:40px"><div class="plt">
+<div><span class="eb" style="color:#FFC727">Feito para quem trabalha</span><h2>Plantão corrido? O kit foi pensado para isso</h2><p>Ninguém da enfermagem tem 4 horas livres por dia. Por isso o estudo cabe nos intervalos.</p></div>
+<ul>
+<li>⏱️ <b>10 minutinhos</b> já dão para fazer uma fase da trilha no intervalo</li>
+<li>📍 O app <b>lembra onde você parou</b> e o que você errou</li>
+<li>🏠 Na folga, estude pela <b>apostila impressa</b>, no seu ritmo</li>
+</ul>
+</div></div>
 <!-- SALÁRIO -->
 <div class="w sal" style="padding-top:8px">
 <span class="eb">O que está em jogo</span>
@@ -328,6 +363,7 @@ clarity('set','cargo','Enfermagem');
 <div class="pz"><span>de <s>R$ 97,00</s> por apenas</span><b>R$ 47,90</b><span style="font-size:14px">no Pix ou cartão</span><a class="pix" href="https://lastlink.com/p/CE5C4624A/checkout-payment/">Pague no Pix e receba na hora →</a></div>
 <a href="https://lastlink.com/p/CE5C4624A/checkout-payment/" class="cta" style="width:100%">Quero o kit de Técnico</a>
 <span style="text-align:center;font-size:14px;color:#5B6584">Acesso liberado no seu e-mail logo após o pagamento</span>
+<span class="inc">ℹ️ No pagamento aparece um <b>adicional opcional</b> (plano de estudos + 2 simulados). Ele não é necessário: o kit já vem completo. Só marque se quiser.</span>
 </div>
 <div class="ob" data-of="enf"><span class="seu">✓ Seu cargo</span><b>Kit Enfermeiro · Birigui</b>
 <ul class="ck">
@@ -341,6 +377,7 @@ clarity('set','cargo','Enfermagem');
 <div class="pz"><span>de <s>R$ 117,00</s> por apenas</span><b>R$ 57,90</b><span style="font-size:14px">no Pix ou cartão</span><a class="pix" href="https://lastlink.com/p/C7BF13ADA/checkout-payment/">Pague no Pix e receba na hora →</a></div>
 <a href="https://lastlink.com/p/C7BF13ADA/checkout-payment/" class="cta" style="width:100%">Quero o kit de Enfermeiro</a>
 <span style="text-align:center;font-size:14px;color:#5B6584">Acesso liberado no seu e-mail logo após o pagamento</span>
+<span class="inc">ℹ️ No pagamento aparece um <b>adicional opcional</b> (plano de estudos + 2 simulados). Ele não é necessário: o kit já vem completo. Só marque se quiser.</span>
 </div>
 </div>
 <div class="gar"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFC727" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"></path><path d="M8.5 12l2.5 2.5L16 9.5"></path></svg>
@@ -348,6 +385,12 @@ clarity('set','cargo','Enfermagem');
 </div></div>
 <!-- FAQ -->
 <div class="faq"><h2>Perguntas frequentes</h2><div class="fql">
+<details class="fq"><summary>O que vem no kit? É só um simulado?<span class="plus">+</span></summary><p>Não é só simulado. O kit tem o <b>app de estudo</b> (resumo de cada assunto + questões reais da banca ACCESS comentadas), a <b>apostila completa e o caderno de questões em PDF</b> para baixar e imprimir, e o <b>bônus da reta final</b>. Tudo já incluído no preço.</p></details>
+<details class="fq"><summary>Tem em PDF para imprimir?<span class="plus">+</span></summary><p>Tem sim. A apostila e o caderno de questões vêm em PDF, prontos para imprimir em casa ou numa gráfica. Você leva o PDF e o app juntos.</p></details>
+<details class="fq"><summary>O preço já inclui tudo? E aquele adicional no pagamento?<span class="plus">+</span></summary><p>Inclui tudo: app, apostila, caderno de questões e bônus. No pagamento aparece um adicional <b>opcional</b> (plano de estudos semana a semana + 2 simulados). Ele é um extra para quem quiser; o kit funciona completo sem ele.</p></details>
+<details class="fq"><summary>Trabalho de plantão e tenho pouco tempo. Dá para usar?<span class="plus">+</span></summary><p>Dá. O app foi feito para estudar em pedaços: uma fase da trilha leva uns 10 minutos, e ele guarda onde você parou e o que você errou. Na folga, dá para render mais com a apostila impressa.</p></details>
+<details class="fq"><summary>Posso comprar para outra pessoa?<span class="plus">+</span></summary><p>Pode, mas faça a compra com o <b>nome, CPF e e-mail de quem vai estudar</b>. O acesso ao app e os PDFs ficam no nome de quem aparece na compra.</p></details>
+<details class="fq"><summary>Quais são as datas do concurso?<span class="plus">+</span></summary><p>Pelo Edital 220/2026, as inscrições vão até <b>10/12/2026</b> e a prova é em <b>14/02/2027</b> (Enfermeiro e Técnico 30h de manhã, ESF à tarde). A inscrição é feita no site do Instituto ACCESS.</p></details>
 <details class="fq"><summary>Qual kit é o meu?<span class="plus">+</span></summary><p>Se você vai prestar <b>Técnico em Enfermagem</b> (30h ou ESF), é o kit de Técnico. Se vai prestar <b>Enfermeiro</b> (30h ou ESF), é o kit de Enfermeiro. Os Conhecimentos Específicos são diferentes em cada edital, por isso cada kit tem as suas questões.</p></details>
 <details class="fq"><summary>Como entro no app depois de comprar?<span class="plus">+</span></summary><p>Abra o app em <b>canetanamao.com.br/app</b> e entre com o <b>CPF que você usou na compra</b>. No primeiro acesso você cria uma senha. Você também recebe o link por e-mail. Funciona no navegador do celular e do computador, sem instalar nada.</p></details>
 <details class="fq"><summary>Fiz o teste grátis e depois comprei. Como libero tudo?<span class="plus">+</span></summary><p>No app, toque em <b>Já comprei? Entrar</b> (na barra de baixo) ou vá em <b>Perfil → Entrar com meu CPF</b>. Digite o CPF da compra e pronto: o kit completo abre e o que você fez no teste continua salvo.</p></details>
