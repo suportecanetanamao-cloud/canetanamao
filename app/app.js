@@ -595,7 +595,7 @@ function viewProgresso() {
 
 
 // ---------- perfil ----------
-const NOMES_KIT = { tec: "Técnico em Enfermagem", adm: "Oficial Administrativo", acs: "Agente Comunitário de Saúde", as: "Assistente Social", enf: "Enfermeiro 30h e ESF" };
+const NOMES_KIT = { tec: "Técnico em Enfermagem", adm: "Oficial Administrativo", acs: "Agente Comunitário de Saúde", as: "Assistente Social", enf: "Enfermeiro 30h e ESF", nut: "Nutricionista", farm: "Farmacêutico", dent: "Cirurgião-Dentista" };
 function viewPerfil(sub) {
   const nm = nomeUser(), ini = (primeiro() || "?").slice(0, 1).toUpperCase();
   const item = (href, ic, t, d, extra = "") => `<a class="card task" href="${href}" ${extra}><div class="ic">${ic}</div><div class="grow"><div class="t">${t}</div><div class="muted">${d}</div></div><div class="go">›</div></a>`;
