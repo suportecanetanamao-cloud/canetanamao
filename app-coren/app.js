@@ -862,7 +862,7 @@ async function abreAudio(n) {
 // ---------- materiais (PDFs) ----------
 function materiais() {
   const itens = [["apostila", "📘", "Apostila completa", "29 assuntos do edital, com Treino relâmpago"], ["caderno", "📝", "Caderno de Questões", "Itens de Certo ou Errado com gabarito comentado"]];
-  if (DISC) itens.push(["discursiva", "✍️", "Kit Discursiva", "10 estudos de caso com resposta-modelo"]);
+  if (DISC) itens.push(["discursiva", "✍️", "Treino de Discursiva", "10 estudos de caso com resposta-modelo"]);
   if (TRIAL) return `<div class="card"><div style="font-weight:800">Apostila e caderno em PDF</div><p class="muted">Para ver no celular ou imprimir, com o seu nome. Disponível no kit completo.</p><a class="btn g full" href="${esc(C.checkout || C.site || CFG.SITE)}" target="_blank" rel="noopener">🔒 Desbloquear no kit completo</a></div>`;
   return `<div class="card"><p class="muted" style="margin-top:0">Abra para ler ou baixe para imprimir. Cada PDF sai com o seu nome no rodapé, de uso individual.</p><div class="stack">` +
     itens.map(([k, e, t, d]) => `<button class="pdfbtn" data-pdf="${k}"><span class="pe">${e}</span><span class="grow" style="text-align:left"><b>${t}</b><span class="muted" style="display:block;font-size:13px">${d}</span></span><span class="go">⬇</span></button>`).join("") + `</div></div>`;
