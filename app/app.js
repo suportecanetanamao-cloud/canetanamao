@@ -929,6 +929,8 @@ async function boot() {
     }
     if (!DEMO && !GUEST && user && cargos.some(c => !/-amostra$/.test(c)) && (!(user.user_metadata || {}).tem_senha || ls("cnm_reset") === "1")) return viewCriaSenha();
     ACC = cargos;
+    if (cargos.some(c => /^coren-/.test(c)) && !cargos.some(c => !/^coren-/.test(c))) { location.replace("/app-coren/"); return; }
+    cargos = cargos.filter(c => !/^coren-/.test(c));  // Coren-SP tem app próprio em /app-coren/
     BASES = [...new Set(cargos.filter(c => !/-(plano|audio)$/.test(c)).map(base))];
     if (!BASES.length) return viewSemAcesso();
     const pref = ls("cnm_cargo");
