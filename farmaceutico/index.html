@@ -421,5 +421,41 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  try{fbq('track','InitiateCheckout',{value:K[c].v,currency:'BRL',content_category:c})}catch(x){}try{clarity('event','clicou_comprar_'+c)}catch(x){}},true);
 })();
 </script>
+<!-- WA flutuante -->
+<style>
+.waf{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;align-items:flex-end;gap:10px;transition:bottom .3s,opacity .25s,transform .25s;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.waf.up{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+.waf.hid{opacity:0;transform:translateY(16px);pointer-events:none}
+.waf-b{width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(11,23,71,.28);flex:none}
+.waf-b svg{width:32px;height:32px;fill:#fff}
+.waf-m{position:relative;background:#fff;color:#0B1747;border-radius:16px 16px 4px 16px;padding:12px 30px 12px 14px;box-shadow:0 10px 28px rgba(11,23,71,.22);max-width:220px;font-size:14px;line-height:1.35;opacity:0;transform:translateY(8px) scale(.96);transform-origin:bottom right;pointer-events:none;transition:opacity .3s,transform .3s;cursor:pointer}
+.waf-m b{display:block;font-size:15px;margin-bottom:2px}
+.waf-m.on{opacity:1;transform:none;pointer-events:auto}
+.waf-x{position:absolute;top:4px;right:6px;border:0;background:none;color:#8A93B0;font-size:18px;line-height:1;padding:4px;cursor:pointer}
+</style>
+<div class="waf" id="waf">
+<div class="waf-m" id="wafm" role="button" tabindex="0"><button class="waf-x" id="wafx" aria-label="Fechar">×</button><b>Ficou com dúvida?</b>Fala com a gente no WhatsApp.</div>
+<a class="waf-b" id="wafb" href="https://wa.me/5518976042684?text=Oi%21%20Vim%20pela%20p%C3%A1gina%20do%20kit%20de%20Farmac%C3%AAutico%20de%20Birigui%20e%20fiquei%20com%20uma%20d%C3%BAvida." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.2 5.1 16 5.1s10.6 4.7 10.6 10.5S21.8 26 16 26zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1s0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+</div>
+<script>
+(function(){
+var w=document.getElementById('waf'),m=document.getElementById('wafm'),b=document.getElementById('wafb'),x=document.getElementById('wafx'),
+br=document.getElementById('bar'),of=document.getElementById('oferta'),shown=false,closed=false;
+try{closed=sessionStorage.getItem('wafx')==='1'}catch(e){}
+function show(){if(shown||closed)return;shown=true;m.classList.add('on')}
+setTimeout(show,15000);
+function upd(){var vh=window.innerHeight,mob=window.innerWidth<760;
+ w.classList.toggle('up',!!(br&&br.classList.contains('on')));
+ var inOf=false;if(of){var o=of.getBoundingClientRect();inOf=o.top<vh*0.6&&o.bottom>vh*0.4}
+ w.classList.toggle('hid',mob&&inOf);
+ var d=document.documentElement,p=(window.scrollY+vh)/Math.max(d.scrollHeight,1);if(p>0.5)show();}
+window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);setTimeout(upd,300);
+function go(src){try{fbq('track','Contact',{content_name:'whatsapp',content_category:'farmaceutico'})}catch(e){}}
+b.addEventListener('click',function(){go()});
+m.addEventListener('click',function(e){if(e.target===x)return;go();window.open(b.href,'_blank','noopener')});
+x.addEventListener('click',function(e){e.stopPropagation();m.classList.remove('on');closed=true;try{sessionStorage.setItem('wafx','1')}catch(err){}});
+})();
+</script>
+<!-- /WA flutuante -->
 </body>
 </html>
