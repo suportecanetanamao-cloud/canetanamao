@@ -726,7 +726,7 @@ function viewProgresso() {
 
 
 // ---------- perfil ----------
-const NOMES_KIT = { "coren-adm": "Assistente Administrativo · Coren-SP" };  // este app é só do Coren-SP (Birigui fica em /app/)
+const NOMES_KIT = { "coren-adm": "Assistente Administrativo · Coren-SP", "coren-enf": "Enfermeiro (Fiscal e Apoio) · Coren-SP" };  // este app é só do Coren-SP (Birigui fica em /app/)
 function viewPerfil(sub) {
   const nm = nomeUser(), ini = (primeiro() || "?").slice(0, 1).toUpperCase();
   const item = (href, ic, t, d, extra = "") => `<a class="card task" href="${href}" ${extra}><div class="ic">${ic}</div><div class="grow"><div class="t">${t}</div><div class="muted">${d}</div></div><div class="go">›</div></a>`;
@@ -861,7 +861,7 @@ async function abreAudio(n) {
 
 // ---------- materiais (PDFs) ----------
 function materiais() {
-  const itens = [["apostila", "📘", "Apostila completa", "29 assuntos do edital, com Treino relâmpago"], ["caderno", "📝", "Caderno de Questões", "Itens de Certo ou Errado com gabarito comentado"]];
+  const itens = [["apostila", "📘", "Apostila completa", `${allAs().length} assuntos do edital, com Treino relâmpago`], ["caderno", "📝", "Caderno de Questões", "Itens de Certo ou Errado com gabarito comentado"]];
   if (DISC) itens.push(["discursiva", "✍️", "Treino de Discursiva", "10 estudos de caso com resposta-modelo"]);
   if (TRIAL) return `<div class="card"><div style="font-weight:800">Apostila e caderno em PDF</div><p class="muted">Para ver no celular ou imprimir, com o seu nome. Disponível no kit completo.</p><a class="btn g full" href="${esc(C.checkout || C.site || CFG.SITE)}" target="_blank" rel="noopener">🔒 Desbloquear no kit completo</a></div>`;
   return `<div class="card"><p class="muted" style="margin-top:0">Abra para ler ou baixe para imprimir. Cada PDF sai com o seu nome no rodapé, de uso individual.</p><div class="stack">` +

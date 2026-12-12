@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kit Enfermeiro (Fiscal e Apoio) Coren-SP</title>
+<meta name="description" content="App de estudo + apostila em PDF para Enfermeiro Fiscal e Enfermeiro Apoio do Coren-SP (Quadrix). 1.610 itens de Certo ou Errado comentados, teoria do edital inteiro e método da discursiva.">
+<meta property="og:title" content="Kit Enfermeiro (Fiscal e Apoio) · Concurso Coren-SP">
+<meta property="og:description" content="App + apostila do edital inteiro, com 1.610 itens de Certo ou Errado comentados no estilo Quadrix.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2226%22 fill=%22%231D3FD8%22/%3E%3Cpath d=%22M64 29 A 25 25 0 1 0 64 71%22 fill=%22none%22 stroke=%22white%22 stroke-width=%2213%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2273%22 cy=%2250%22 r=%228.5%22 fill=%22%23FFC727%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--navy:#0B1747;--blue:#1D3FD8;--blue2:#E8EDFD;--yel:#FFC727;--ice:#F3F5FA;--ink2:#3B4568;--ink3:#5B6584;--line:#E1E6F2;--ok:#12A150;--okbg:#E8F7EE;--bad:#D92D20}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ice);color:var(--navy);font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--blue)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+section{padding-block:56px}
+.kick{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin:0 0 8px}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(32px,6vw,52px);font-weight:800}
+h2{font-size:clamp(26px,4.4vw,38px);font-weight:800;margin-bottom:12px}
+h3{font-size:19px;font-weight:800}
+.lead{font-size:clamp(17px,2.3vw,20px);color:var(--ink2);max-width:640px;margin:14px 0 0}
+.muted{color:var(--ink3)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--yel);color:var(--navy);font-weight:800;font-size:18px;text-decoration:none;border-radius:14px;padding:17px 26px;border:0;cursor:pointer;box-shadow:0 6px 0 #D9A400;transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #D9A400}
+.btn.full{width:100%}
+.safe{font-size:14px;color:var(--ink3);margin-top:12px}
+/* topo */
+.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15px;line-height:1;color:var(--navy);text-decoration:none}
+.logo small{display:block;color:var(--blue);font-size:15px}
+.top .mini{background:var(--navy);color:#fff;text-decoration:none;font-weight:800;font-size:14px;border-radius:10px;padding:9px 14px}
+/* hero */
+.hero{background:var(--navy);color:#fff;padding-block:44px 0;overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:end}
+.pill{display:inline-flex;flex-wrap:wrap;gap:6px 10px;font-size:13px;font-weight:700;background:rgba(255,255,255,.1);border-radius:999px;padding:6px 12px;color:#C9D2F2;margin-bottom:16px}
+.pill b{color:var(--yel)}
+.hero .lead{color:#C9D2F2}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,rgba(255,199,39,.55) 62%)}
+.hero .cta{margin:26px 0 8px}
+.hero .safe{color:#A9B4DA}
+.stats-old{display:flex;flex-wrap:wrap;gap:22px;margin:26px 0 40px}
+.stats div{min-width:0}.stats b{display:block;font-size:28px;font-weight:800;color:#fff;line-height:1.1}.stats span{font-size:13px;color:#A9B4DA}
+.phones{position:relative;height:440px}
+.phones img{position:absolute;width:210px;border-radius:26px;border:6px solid #1a2660;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.phones .p1{left:0;bottom:-60px;transform:rotate(-4deg)}
+.phones .p2{right:0;bottom:-20px;transform:rotate(3deg)}
+/* recebe */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;min-width:0}
+.card .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--blue);background:var(--blue2);border-radius:6px;padding:3px 8px;margin-bottom:10px}
+.card .im{background:var(--ice);border-radius:14px;padding:16px;margin-bottom:14px;display:flex;justify-content:center;gap:10px;height:230px;align-items:center;overflow:hidden}
+.card .im img{max-height:100%;width:auto;border-radius:6px;box-shadow:0 6px 18px rgba(11,23,71,.15)}
+.card .im img.ph{border-radius:14px}
+.card p{margin:8px 0 0;font-size:15.5px;color:var(--ink2)}
+.card ul{margin:10px 0 0;padding-left:18px;font-size:15px;color:var(--ink2)}.card li{margin:3px 0}
+.note{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--blue);border-radius:16px;padding:16px 18px;margin-top:20px;font-size:16px}
+.note .ic{flex:none;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+/* escolha */
+.choice{background:#fff}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.opt{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--ice);min-width:0}
+.opt.best{background:var(--navy);color:#fff;border-color:var(--navy)}
+.opt.best p,.opt.best li{color:#C9D2F2}
+.opt .who{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.opt.best .who{color:var(--yel)}
+.opt h3{margin:6px 0 8px}
+.opt p{margin:0;color:var(--ink2);font-size:15.5px}
+.opt ol{margin:12px 0 0;padding-left:20px;font-size:15px;color:var(--ink2)}.opt li{margin:4px 0}
+.same{margin-top:22px;text-align:center;font-weight:800;font-size:18px}
+.same span{background:linear-gradient(transparent 60%,rgba(255,199,39,.6) 60%)}
+/* certo errado */
+.ce .grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.rule{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.rule div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.rule b{display:block;font-size:28px;font-weight:800}
+.rule .p b{color:var(--ok)}.rule .m b{color:var(--bad)}.rule .z b{color:var(--ink3)}
+.rule span{font-size:13px;color:var(--ink3)}
+.shot{max-width:320px;margin:0 auto;border-radius:28px;border:7px solid var(--navy);box-shadow:0 20px 40px rgba(11,23,71,.2)}
+/* tour */
+.tour{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
+.tour figure{margin:0;min-width:0}
+.tour img{border-radius:22px;border:6px solid var(--navy);box-shadow:0 14px 30px rgba(11,23,71,.18)}
+.tour figcaption{margin-top:14px;font-size:15.5px;color:var(--ink2)}
+.tour figcaption b{display:block;color:var(--navy);font-size:17px;margin-bottom:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chips span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:700;color:var(--ink2)}
+/* edital */
+.edital{background:#fff}
+.ed{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.ed div{background:var(--ice);border-radius:18px;padding:20px;min-width:0}
+.ed h3{font-size:17px;margin-bottom:8px}
+.ed .n{font-size:13px;font-weight:800;color:var(--blue)}
+.ed ul{margin:0;padding-left:18px;font-size:15px;color:var(--ink2)}.ed li{margin:3px 0}
+/* salário */
+.sal{background:var(--navy);color:#fff}
+.sal .grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.sal .big{font-size:clamp(40px,7vw,64px);font-weight:800;color:var(--yel);line-height:1}
+.sal p{color:#C9D2F2}
+.sal .facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sal .facts div{background:rgba(255,255,255,.07);border-radius:14px;padding:14px}
+.sal .facts b{display:block;font-size:18px}.sal .facts span{font-size:13px;color:#A9B4DA}
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px;counter-reset:s}
+.steps div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;position:relative;min-width:0}
+.steps div:before{counter-increment:s;content:counter(s);display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--yel);font-weight:800;margin-bottom:10px}
+.steps p{margin:6px 0 0;font-size:15.5px;color:var(--ink2)}
+/* oferta */
+.offer{max-width:560px;margin:28px auto 0;background:#fff;border:3px solid var(--navy);border-radius:24px;overflow:hidden}
+.offer .hd{background:var(--navy);color:#fff;padding:18px 22px}
+.offer .hd b{display:block;font-size:20px}.offer .hd span{color:#C9D2F2;font-size:14px}
+.offer ul{list-style:none;margin:0;padding:18px 22px 4px}
+.offer li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:16px}
+.offer li:last-child{border-bottom:0}
+.offer li:before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--okbg);color:var(--ok);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.offer .pr{padding:8px 22px 22px;text-align:center}
+.offer s{color:var(--ink3)}
+.offer .price{font-size:52px;font-weight:800;line-height:1;margin:4px 0}
+.offer .price small{font-size:22px}
+.bump{margin:14px 22px 0;background:#FFF8E1;border:1.5px dashed #D9A400;border-radius:14px;padding:12px 14px;font-size:14.5px;color:#5c4400}
+.gar{display:flex;gap:12px;align-items:center;max-width:560px;margin:18px auto 0;font-size:15px;color:var(--ink2)}
+.gar b{color:var(--navy)}
+.seal{flex:none;width:58px;height:58px;border-radius:50%;background:var(--okbg);color:var(--ok);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;text-align:center;line-height:1.1}
+/* faq */
+.faq{max-width:760px;margin:26px auto 0}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
+.faq summary{list-style:none;cursor:pointer;padding:17px 50px 17px 18px;font-weight:800;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--blue)}
+.faq details[open] summary:after{content:"−"}
+.faq details p{margin:0;padding:0 18px 18px;color:var(--ink2);font-size:16px}
+.faq .top3 summary{color:var(--navy)}
+.faq .top3{border-color:#C9D2F2}
+footer{padding-block:36px 110px;font-size:13px;color:var(--ink3);text-align:center}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:none;align-items:center;gap:12px}
+.sticky .t{font-size:13px;color:var(--ink3);line-height:1.2}.sticky .t b{display:block;color:var(--navy);font-size:17px}
+.sticky .btn{flex:1;font-size:16px;padding:13px 14px;box-shadow:0 4px 0 #D9A400}
+@media (max-width:860px){
+  .hero .grid,.ce .grid,.sal .grid{grid-template-columns:1fr}
+  .phones{height:330px;width:100%;max-width:360px;margin:0 auto}
+  .phones img{width:165px}
+  .cards,.opts,.tour,.ed,.steps{grid-template-columns:1fr}
+  .tour figure{max-width:330px;margin:0 auto}
+  .sticky{display:flex}
+  section{padding-block:44px}
+}
+/* depoimentos */
+.dep{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:24px}
+.dep figure{margin:0;background:#EFEAE2;border-radius:20px;padding:18px;min-width:0}
+.dep blockquote{margin:0;background:#fff;border-radius:4px 16px 16px 16px;padding:14px 16px;font-size:16.5px;line-height:1.5;color:#111b21;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.dep figcaption{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink2)}
+.dep figcaption b{color:var(--navy);font-size:15px}
+.dep .av{flex:none;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.dep-note{font-size:13px;color:var(--ink3);margin-top:12px}
+.cdown{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.12);border-radius:16px;overflow:hidden;margin:34px 0 0;position:relative;z-index:2}
+.cdown div{background:#13206a;padding:14px 16px;min-width:0}.cdown b{display:block;font-size:24px;font-weight:800;color:#fff;line-height:1.1}.cdown span{font-size:13px;color:#A9B4DA}
+.cdown .js-dias-box b{color:var(--yel)}
+.hero{padding-bottom:36px}
+.demo{background:#fff}.dgrid{display:grid;grid-template-columns:1fr 340px;gap:36px;align-items:center}
+.dvid{width:100%;max-width:340px;aspect-ratio:9/16;border-radius:24px;background:var(--navy);box-shadow:0 18px 40px rgba(11,23,71,.25);justify-self:center}
+.urg{display:flex;gap:10px;align-items:center;justify-content:center;background:#FFF8E1;border-radius:12px;padding:10px 14px;margin:0 22px 4px;font-size:14.5px;color:#5c4400;text-align:center}
+.amo{max-width:560px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px}
+.amo h2{font-size:24px}
+.amo form{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.amo input[type=text],.amo input[type=tel]{font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;width:100%}
+.amo label.ac{display:flex;gap:8px;font-size:13.5px;color:var(--ink3);align-items:flex-start}
+.amo .msg{color:var(--bad);font-size:14px;min-height:0}
+.amo .ok{background:var(--okbg);border-radius:14px;padding:16px;font-size:15.5px}
+.btn.sec{background:var(--navy);color:#fff;box-shadow:0 5px 0 #000a3a}
+@media (max-width:860px){.cdown{grid-template-columns:1fr 1fr}.dgrid{grid-template-columns:1fr}.phones{height:300px;margin-top:6px}.hero .grid{gap:10px}}
+</style>
+<!-- Meta Pixel + Microsoft Clarity -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1108989760824933');fbq('track','PageView');fbq('track','ViewContent',{content_name:'Enfermeiro Fiscal e Apoio',content_category:'Kit concurso Coren-SP'});
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","z8wncffs0r");
+clarity('set','cargo','Coren-SP Enfermeiro');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1108989760824933&ev=PageView&noscript=1"/></noscript>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="#"><svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="26" fill="#1D3FD8"/><path d="M64 29 A 25 25 0 1 0 64 71" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round"/><circle cx="73" cy="50" r="8.5" fill="#FFC727"/></svg><span>caneta<small>na mão</small></span></a>
+  <a class="mini" href="#oferta">Quero o kit</a>
+</div></header>
+
+<section class="hero"><div class="wrap grid">
+  <div>
+    <div class="pill"><span>Concurso <b>Coren-SP</b> · Enfermeiro Fiscal e Apoio</span></div>
+    <h1>Estude só o que a <em>Quadrix cobra</em> do enfermeiro no Coren-SP</h1>
+    <p class="lead">App de estudo + apostila do edital dos cargos 406 e 407, tudo no formato Certo ou Errado.</p>
+    <div class="cta"><a class="btn" href="#oferta">Quero o kit por R$ 57,90</a></div>
+    <div class="safe">de <s>R$ 97</s> · Garantia de 7 dias · Acesso na hora no Pix</div>
+  </div>
+  <div class="phones" aria-hidden="true"><img class="p1" src="img/app-inicio.webp" alt=""><img class="p2" src="img/app-questao.webp" alt=""></div>
+</div>
+<div class="wrap"><div class="cdown"><div><b class="js-dias">89</b><span>dias para a prova (07/03/2027)</span></div><div class="js-insc"><b>11/01</b><span>último dia de inscrição</span></div><div><b>1.610</b><span>itens comentados</span></div><div><b>App + PDF</b><span>no mesmo acesso</span></div></div></div>
+</section>
+
+<section id="recebe"><div class="wrap">
+  <p class="kick">O que você recebe</p>
+  <h2>Três materiais, um só pagamento</h2>
+  <p class="lead">Tudo chega no seu e-mail logo depois da compra. Nada é enviado pelo correio e não é curso em vídeo: é material para você estudar no seu ritmo.</p>
+  <div class="cards">
+    <div class="card"><div class="im"><img class="ph" src="img/app-teoria.webp" alt="Tela de teoria do app" loading="lazy"></div><span class="tag">1 · APP DE ESTUDO</span><h3>O app que organiza seu estudo</h3><p>Abre no navegador do celular ou do computador, sem instalar nada. Entra com o seu CPF.</p><ul><li>Missão do dia: o app diz o que estudar hoje</li><li>Teoria em partes curtas</li><li>1.610 itens corrigidos na hora, com comentário</li><li>Projeção da sua nota por área</li></ul></div>
+    <div class="card"><div class="im"><img src="img/capa-apostila.webp" alt="Capa da apostila" loading="lazy"><img src="img/pagina-teoria.webp" alt="Página da apostila" loading="lazy"></div><span class="tag">2 · APOSTILA EM PDF</span><h3>Apostila completa do edital</h3><p>96 páginas com os 39 assuntos, para ler no PDF ou imprimir.</p><ul><li>A mesma teoria do app</li><li>Treino relâmpago em cada assunto</li><li>Discursiva com 3 casos de enfermagem resolvidos</li></ul></div>
+    <div class="card"><div class="im"><img src="img/capa-caderno.webp" alt="Capa do caderno de questões" loading="lazy"><img src="img/pagina-questoes.webp" alt="Página do caderno" loading="lazy"></div><span class="tag">3 · CADERNO EM PDF</span><h3>Caderno de Questões</h3><p>112 páginas com os mesmos 1.610 itens do app, para resolver no papel.</p><ul><li>Na mesma ordem da apostila</li><li>Gabarito comentado no fim</li><li>Tabela “Meu desempenho”</li></ul></div>
+  </div>
+  <div class="note"><span class="ic">!</span><div><b>Os PDFs ficam dentro do app.</b> Depois de entrar, toque em <b>Perfil → Meus materiais</b> para ver, baixar ou imprimir a apostila e o caderno.</div></div>
+</div></section>
+
+<section class="choice"><div class="wrap">
+  <p class="kick">A dúvida número 1</p>
+  <h2>Tenho que estudar pelo app ou pela apostila?</h2>
+  <p class="lead">Pelo que você preferir. O conteúdo é o mesmo, então você não precisa estudar tudo duas vezes. Veja os três jeitos que nossos alunos usam:</p>
+  <div class="opts">
+    <div class="opt"><div class="who">Gosto do celular</div><h3>Só pelo app</h3><p>Ideal para estudar no intervalo, no ônibus ou antes de dormir.</p><ol><li>Abra a Missão de hoje</li><li>Leia a teoria em partes</li><li>Faça os itens e veja o comentário</li></ol></div>
+    <div class="opt best"><div class="who">O mais completo</div><h3>App + apostila juntos</h3><p>Lê no papel, pratica no app, que corrige e guarda seus erros.</p><ol><li>Leia o assunto na apostila impressa</li><li>Faça os itens desse assunto no app</li><li>Refaça os erros e as revisões que o app agenda</li></ol></div>
+    <div class="opt"><div class="who">Gosto do papel</div><h3>Só pelos PDFs</h3><p>Para quem rende mais com caneta na mão e marca-texto.</p><ol><li>Leia o assunto na apostila</li><li>Faça o bloco indicado no Caderno</li><li>Corrija pelo gabarito comentado</li></ol></div>
+  </div>
+  <p class="same"><span>Mesmo conteúdo, mesma ordem, você escolhe o formato.</span></p>
+</div></section>
+
+<section class="deps" style="padding-top:0"><div class="wrap">
+  <p class="kick">Quem já estuda com a Caneta na Mão</p>
+  <h2>O que dizem nossos alunos</h2>
+  <div class="dep">
+    <figure><blockquote>Eu adorei a plataforma, fiquei com receio de não conseguir fazer tudo. Mas o app é bem fácil de usar tô usando nos intervalos do trabalho e tempo livre e tô aprendendo muito...sinto que agora tenho chance real de passar neste concurso. Muito bom mesmo</blockquote><figcaption><span class="av">Z</span><span><b>Zilda</b><br>aluna do kit do concurso de Birigui</span></figcaption></figure>
+  </div>
+  <p class="dep-note">Mensagem real recebida no WhatsApp, publicada com autorização da aluna. Os kits de Birigui usam o mesmo app de estudo.</p>
+</div></section>
+
+<section class="ce"><div class="wrap grid">
+  <div>
+    <p class="kick">Por que isso importa</p>
+    <h2>No Coren-SP, cada erro apaga um acerto</h2>
+    <p class="lead" style="margin-top:4px">A prova tem 120 itens de Certo ou Errado. Chutar sem saber pode eliminar você. Por isso, todo o material foi feito nesse formato, com itens reais de provas da Quadrix (inclusive de Enfermeiro Fiscal de outros Corens) e inéditos no estilo da banca.</p>
+    <div class="rule"><div class="p"><b>+1</b><span>acertou</span></div><div class="m"><b>−1</b><span>errou</span></div><div class="z"><b>0</b><span>deixou em branco</span></div></div>
+    <p class="muted" style="margin:0">O app calcula a sua nota com essa regra e mostra, área por área, se você já passaria do corte: 10 pontos nos básicos, 8 nos complementares, 12 nos específicos e 34 no total.</p>
+  </div>
+  <img class="shot" src="img/app-projecao.webp" alt="Tela do app com a projeção de nota por área" loading="lazy">
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <p class="kick">Por dentro do app</p>
+  <h2>Você abre e já sabe o que fazer</h2>
+  <div class="tour">
+    <figure><img src="img/app-inicio.webp" alt="Tela inicial com a missão de hoje" loading="lazy"><figcaption><b>Missão de hoje</b>Um plano de 39 etapas, começando pela lei do exercício profissional e pelo Código de Ética, e a contagem dos dias até a prova.</figcaption></figure>
+    <figure><img src="img/app-teoria.webp" alt="Teoria dividida em partes" loading="lazy"><figcaption><b>Teoria em partes curtas</b>Você abre uma parte por vez e termina com um resumo de 30 segundos.</figcaption></figure>
+    <figure><img src="img/app-questao.webp" alt="Item de Certo ou Errado com comentário" loading="lazy"><figcaption><b>Corrigido na hora</b>Toque em Certo ou Errado e veja o porquê. O que errar vai para o caderno de erros.</figcaption></figure>
+  </div>
+  <div class="chips"><span>Caderno de erros</span><span>Revisões em 1, 7 e 15 dias</span><span>Simulado de 60 itens com nota</span><span>Progresso por matéria</span><span>Celular e computador</span></div>
+</div></section>
+
+<section class="edital"><div class="wrap">
+  <p class="kick">Feito para este edital</p>
+  <h2>Nada de apostila genérica de enfermagem</h2>
+  <p class="lead">Cada assunto segue o Edital nº 1/2026 do Coren-SP, cargos 406 e 407, com a fiscalização e as resoluções do Cofen que quase ninguém estuda. Cada assunto diz se cai para o Fiscal, para o Apoio ou para os dois.</p>
+  <div class="ed">
+    <div><span class="n">Básicos · 40 itens</span><h3>Português, Raciocínio Lógico e Informática</h3><ul><li>Interpretação e gramática no estilo Quadrix</li><li>Redação oficial</li><li>Porcentagem, lógica, contagem e estatística</li><li>Windows, internet, nuvem e segurança</li></ul></div>
+    <div><span class="n">Complementares · 30 itens</span><h3>Office e Inteligência Artificial</h3><ul><li>Word, Excel e PowerPoint</li><li>IA generativa e prompts</li><li>Uso responsável de IA no serviço público</li></ul></div>
+    <div><span class="n">Específicos · 50 itens</span><h3>A parte que mais pesa</h3><ul><li>Lei 7.498/1986, Decreto 94.406/1987 e Código de Ética (Res. 564/2017)</li><li>Processo de Enfermagem (Res. 736/2024) e dimensionamento (PN 1/2024)</li><li>Fiscalização (Res. 725/2023), conciliação (Res. 810/2026) e processo ético (Res. 706/2022)</li><li>Segurança do paciente (RDC 36/2013), registros (Res. 514/2016 e 754/2024), Lei 5.905, LAI e LGPD</li></ul></div>
+  </div>
+</div></section>
+
+<section class="sal"><div class="wrap grid">
+  <div><p class="kick" style="color:var(--yel)">O que está em jogo</p><div class="big">R$ 10.692</div><p>de salário-base + benefícios no cargo de Enfermeiro Fiscal (407). No Enfermeiro Apoio (406), R$ 8.440,59 + benefícios. Valores do Edital nº 1/2026 do Coren-SP.</p></div>
+  <div class="facts"><div><b>90 + 17</b><span>vagas e cadastro (407 + 406)</span></div><div><b>40 h semanais</b><span>lotação em São Paulo</span></div><div><b>Dá para fazer os dois</b><span>407 à tarde, 406 de manhã</span></div><div><b>07/03/2027</b><span>data da prova</span></div></div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="kick">Depois da compra</p>
+  <h2>Como você recebe</h2>
+  <div class="steps">
+    <div><h3>Pague no Pix ou cartão</h3><p>No Pix, a liberação é na hora. No cartão, assim que for aprovado.</p></div>
+    <div><h3>Abra o e-mail</h3><p>Chega o link do app. Você entra com o CPF da compra e cria uma senha no primeiro acesso.</p></div>
+    <div><h3>Comece pela Missão de hoje</h3><p>Os PDFs estão em Perfil → Meus materiais, prontos para baixar ou imprimir.</p></div>
+  </div>
+</div></section>
+
+<section id="oferta" style="background:#fff"><div class="wrap">
+  <p class="kick" style="text-align:center">Comece hoje</p>
+  <h2 style="text-align:center">Kit Enfermeiro (Fiscal e Apoio) · Coren-SP</h2>
+  <div class="offer">
+    <div class="hd"><b>App + Apostila + Caderno</b><span>Edital nº 1/2026 · Banca Quadrix · Cargos 406 e 407</span></div>
+    <ul>
+      <li>App de estudo com missão do dia, teoria em partes, projeção de nota, caderno de erros, revisões e simulado</li>
+      <li>1.610 itens de Certo ou Errado com comentário</li>
+      <li>Apostila completa em PDF (96 páginas, 39 assuntos)</li>
+      <li>Caderno de Questões em PDF com gabarito comentado (112 páginas)</li>
+      <li>Prova discursiva: método e 3 casos de enfermagem resolvidos (fiscalização, processo ético e educação)</li>
+      <li>Acesso vitalício e atualização se o edital mudar</li>
+    </ul>
+    
+    <div class="urg">⏳ Faltam <b class="js-dias" style="margin:0 4px">89</b> dias para a prova. Quanto antes começar, mais revisões dá tempo de fazer.</div><div class="pr"><div class="muted">de <s>R$ 97,00</s> por apenas</div><div class="price"><small>R$</small> 57,90</div><div class="muted" style="margin-bottom:16px">no Pix ou no cartão</div><a class="btn full" href="__CHECKOUT_ENF__">Quero o kit completo agora</a><div class="safe">Pagamento seguro · Acesso no e-mail logo após o pagamento</div></div>
+  </div>
+  <div class="gar"><div class="seal">7 DIAS</div><div><b>Garantia de 7 dias.</b> Se não gostar, peça o reembolso dentro de 7 dias e devolvemos 100% do valor, sem perguntas.</div></div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="kick" style="text-align:center">Perguntas frequentes</p>
+  <h2 style="text-align:center">Tirando as dúvidas</h2>
+  <div class="faq">
+    <details class="top3" open><summary>O que exatamente eu recebo?</summary><p>Três coisas: o <b>app de estudo</b> (abre no navegador, entra com o CPF), a <b>apostila completa em PDF</b> (96 páginas) e o <b>Caderno de Questões em PDF</b> (112 páginas, 1.610 itens com gabarito comentado). Os PDFs ficam dentro do app, em Perfil → Meus materiais.</p></details>
+    <details class="top3"><summary>Tenho que estudar pelo app ou pela apostila?</summary><p>Você escolhe. O conteúdo é o mesmo nos dois, na mesma ordem. Quem gosta de celular usa só o app; quem gosta de papel usa só os PDFs. O jeito mais completo é ler a apostila e fazer os itens no app, porque ele corrige na hora, guarda seus erros e calcula sua nota.</p></details>
+    <details class="top3"><summary>É curso em vídeo? Vou receber algo pelo correio?</summary><p>Não é curso em vídeo e nada vai pelo correio. É material digital: o app e os PDFs, que você pode imprimir em casa ou numa gráfica.</p></details>
+    <details><summary>Preciso baixar algum aplicativo?</summary><p>Não. O app abre no navegador do celular ou do computador. Se quiser, dá para colocar um atalho na tela inicial do celular, como se fosse um aplicativo.</p></details>
+    <details><summary>Como entro no app depois de comprar?</summary><p>Você recebe o link por e-mail. Entre com o CPF usado na compra e crie uma senha no primeiro acesso. Pode usar no celular e no computador, e o progresso continua de onde parou.</p></details>
+    <details><summary>As questões são de verdade?</summary><p>Sim. São itens de provas reais da Quadrix, a banca do Coren-SP, de concursos de conselhos profissionais, incluindo provas de Enfermeiro Fiscal dos Corens do Acre, do Paraná e do Amapá. Para as normas novas do edital (como as resoluções do Cofen de 2024 a 2026), que ainda não caíram em prova, criamos itens inéditos no estilo da banca. Todos têm comentário.</p></details>
+    <details><summary>Tem a prova discursiva?</summary><p>Sim. A apostila traz um capítulo com os critérios de correção do edital, o método em 5 passos e 3 estudos de caso de enfermagem com resposta-modelo: uma fiscalização em hospital, um erro de medicação que vira processo ético e uma capacitação em EAD.</p></details>
+    <details><summary>Serve para o Fiscal e para o Apoio?</summary><p>Sim. A prova dos dois cargos tem a mesma estrutura e quase o mesmo conteúdo. O kit cobre os dois, e cada assunto mostra se cai no 407 (Fiscal), no 406 (Apoio) ou nos dois. Como o Fiscal é à tarde e o Apoio de manhã, o edital permite se inscrever nos dois.</p></details>
+    <details><summary>Quais são os requisitos dos cargos?</summary><p>Graduação em Enfermagem, CNH categoria B e disponibilidade para viagens. No Fiscal (407), 3 anos de registro no Coren e de experiência como enfermeiro; no Apoio (406), 6 meses. Confira todos os requisitos no edital.</p></details>
+    <details><summary>Por quanto tempo tenho acesso?</summary><p>O acesso é vitalício e pessoal. Se o edital for retificado, o material é atualizado sem custo a mais.</p></details>
+    <details><summary>Começo agora e dá tempo?</summary><p>Dá. A prova é em 07/03/2027, e o app organiza o estudo pelo que mais pesa: você começa pela lei do exercício profissional, pelo Código de Ética e pela fiscalização.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Pediu o reembolso dentro desse prazo, devolvemos 100% do valor.</p></details>
+    <details><summary>É material oficial do Coren-SP ou da Quadrix?</summary><p>Não. É um material independente, feito a partir do edital publicado e de provas anteriores da banca.</p></details>
+  </div>
+  <p style="text-align:center;margin-top:24px" class="muted">Quer ver antes? <a href="/app-coren/?teste=coren-enf">Teste o app grátis</a>. Ficou com alguma dúvida? Fale no WhatsApp <b style="color:var(--navy);user-select:all">(18) 97604-2684</b></p>
+  <p style="text-align:center;margin-top:18px"><a class="btn" href="#oferta">Quero o kit por R$ 57,90</a></p>
+</div></section>
+
+<section id="amostra" style="padding-top:0"><div class="wrap"><div class="amo">
+  <p class="kick">Ainda em dúvida?</p>
+  <h2>Teste o app grátis</h2>
+  <p class="muted" style="margin:6px 0 14px">6 assuntos completos liberados, com teoria e itens de Certo ou Errado corrigidos na hora, incluindo a Lei 7.498 e a fiscalização. Sem cadastro e sem senha.</p>
+  <a class="btn sec full" href="/app-coren/?teste=coren-enf" onclick="try{fbq('track','Lead',{content_name:'teste app coren-enf'})}catch(x){}">Testar o app agora</a>
+</div></div></section>
+
+<footer><div class="wrap">caneta na mão · Material independente, sem vínculo com o Coren-SP, o Cofen ou o Instituto Quadrix.<br>WhatsApp (18) 97604-2684 · suporte.canetanamao@gmail.com</div></footer>
+
+<div class="sticky" id="bar"><div class="t">de R$ 97 por<b>R$ 57,90</b></div><a class="btn" href="#oferta">Quero o kit</a></div>
+<script>
+(function(){
+  var prova=new Date('2027-03-07T13:00:00-03:00'), fim=new Date('2027-01-11T23:00:00-03:00'), now=new Date();
+  var d=Math.max(0,Math.ceil((prova-now)/864e5));
+  document.querySelectorAll('.js-dias').forEach(function(e){e.textContent=d;});
+  if(now>fim){document.querySelectorAll('.js-insc').forEach(function(e){e.innerHTML='<b>07/03</b><span>prova à tarde</span>';});}
+})();
+</script>
+<style>
+.waf{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:45;display:flex;align-items:flex-end;gap:10px;transition:bottom .3s,opacity .25s,transform .25s;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+.waf.up{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+.waf.hid{opacity:0;transform:translateY(16px);pointer-events:none}
+.waf-b{width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(11,23,71,.28);flex:none}
+.waf-b svg{width:32px;height:32px;fill:#fff}
+.waf-m{position:relative;background:#fff;color:#0B1747;border-radius:16px 16px 4px 16px;padding:12px 30px 12px 14px;box-shadow:0 10px 28px rgba(11,23,71,.22);max-width:220px;font-size:14px;line-height:1.35;opacity:0;transform:translateY(8px) scale(.96);transform-origin:bottom right;pointer-events:none;transition:opacity .3s,transform .3s;cursor:pointer}
+.waf-m b{display:block;font-size:15px;margin-bottom:2px}
+.waf-m.on{opacity:1;transform:none;pointer-events:auto}
+.waf-x{position:absolute;top:4px;right:6px;border:0;background:none;color:#8A93B0;font-size:18px;line-height:1;padding:4px;cursor:pointer}
+@media (max-width:860px){.waf{bottom:calc(86px + env(safe-area-inset-bottom,0px))}}
+</style>
+<div class="waf" id="waf">
+<div class="waf-m" id="wafm" role="button" tabindex="0"><button class="waf-x" id="wafx" aria-label="Fechar">×</button><b>Ficou com dúvida?</b>Fala com a gente no WhatsApp.</div>
+<a class="waf-b" id="wafb" href="https://wa.me/5518976042684?text=Oi%21%20Vim%20pela%20p%C3%A1gina%20do%20kit%20do%20Coren-SP%20%28Enfermeiro%29%20e%20fiquei%20com%20uma%20d%C3%BAvida." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.8 10.2 5.1 16 5.1s10.6 4.7 10.6 10.5S21.8 26 16 26zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1s0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+</div>
+<script>
+(function(){
+var w=document.getElementById('waf'),m=document.getElementById('wafm'),b=document.getElementById('wafb'),x=document.getElementById('wafx'),
+br=document.getElementById('bar'),of=document.getElementById('oferta'),shown=false,closed=false;
+try{closed=sessionStorage.getItem('wafx')==='1'}catch(e){}
+function show(){if(shown||closed)return;shown=true;m.classList.add('on')}
+setTimeout(show,15000);
+function upd(){var vh=window.innerHeight,mob=window.innerWidth<760;
+ w.classList.toggle('up',!!(br&&br.classList.contains('on')));
+ var inOf=false;if(of){var o=of.getBoundingClientRect();inOf=o.top<vh*0.6&&o.bottom>vh*0.4}
+ w.classList.toggle('hid',mob&&inOf);
+ var d=document.documentElement,p=(window.scrollY+vh)/Math.max(d.scrollHeight,1);if(p>0.5)show();}
+window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);setTimeout(upd,300);
+function go(src){try{fbq('track','Contact',{content_name:'whatsapp',content_category:'coren-sp'})}catch(e){}}
+b.addEventListener('click',function(){go()});
+m.addEventListener('click',function(e){if(e.target===x)return;go();window.open(b.href,'_blank','noopener')});
+x.addEventListener('click',function(e){e.stopPropagation();m.classList.remove('on');closed=true;try{sessionStorage.setItem('wafx','1')}catch(err){}});
+})();
+</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="lastlink.com"]');if(!a)return;try{fbq('track','InitiateCheckout',{value:57.9,currency:'BRL',content_category:'coren-enf'})}catch(x){}try{clarity('event','clicou_comprar_coren_enf')}catch(x){}},true);</script>
+</body>
+</html>
