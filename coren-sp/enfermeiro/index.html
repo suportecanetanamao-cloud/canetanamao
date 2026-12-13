@@ -354,7 +354,7 @@ clarity('set','cargo','Coren-SP Enfermeiro');
 <section id="amostra" style="padding-top:0"><div class="wrap"><div class="amo">
   <p class="kick">Ainda em dúvida?</p>
   <h2>Teste o app grátis</h2>
-  <p class="muted" style="margin:6px 0 14px">6 assuntos completos liberados, com teoria e itens de Certo ou Errado corrigidos na hora, incluindo a Lei 7.498 e a fiscalização. Sem cadastro e sem senha.</p>
+  <p class="muted" style="margin:6px 0 14px">6 assuntos completos liberados, com teoria e itens de Certo ou Errado corrigidos na hora, incluindo a Lei 7.498 e a fiscalização. Sem senha: é só deixar seu nome e WhatsApp.</p>
   <a class="btn sec full" href="/app-coren/?teste=coren-enf" onclick="try{fbq('track','Lead',{content_name:'teste app coren-enf'})}catch(x){}">Testar o app agora</a>
 </div></div></section>
 
@@ -410,7 +410,7 @@ x.addEventListener('click',function(e){e.stopPropagation();m.classList.remove('o
 var w=document.getElementById('vsl'),v=document.getElementById('vslv'),s=document.getElementById('vsls'),b=document.getElementById('vslb'),c=document.getElementById('vslc');
 if(!w)return;var CTA=52.3,som=false,mk={},mu={};
 function ev(n){try{if(window.fbq)fbq('trackCustom',n)}catch(e){}try{if(window.clarity)clarity('event',n)}catch(e){}}
-function ativar(e){if(e)e.stopPropagation();som=true;s.style.display='none';v.muted=false;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});w.classList.remove('pausado');ev('VSL_som')}
+function ativar(e){if(e)e.stopPropagation();som=true;window.__vslAtivo=1;s.style.display='none';v.muted=false;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});w.classList.remove('pausado');ev('VSL_som')}
 s.addEventListener('click',ativar);
 w.addEventListener('click',function(){if(!som){ativar();return}if(v.paused){v.play();w.classList.remove('pausado')}else{v.pause();w.classList.add('pausado')}});
 v.addEventListener('timeupdate',function(){var d=v.duration||63.0,x=Math.min(1,v.currentTime/d);b.style.width=(100*(1-Math.pow(1-x,2.2)))+'%';
@@ -419,7 +419,61 @@ v.addEventListener('timeupdate',function(){var d=v.duration||63.0,x=Math.min(1,v
  [25,50,75,95].forEach(function(m){if(x*100>=m&&!mk[m]){mk[m]=1;ev('VSL_'+m)}});});
 function auto(){setTimeout(function(){if(!som&&v.paused){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}},400)}
 if(document.readyState==='complete')auto();else window.addEventListener('load',auto);
-v.addEventListener('ended',function(){c.classList.add('on');if(!som){v.currentTime=0;v.play()}});
+v.addEventListener('ended',function(){window.__vslAtivo=0;c.classList.add('on');if(!som){v.currentTime=0;v.play()}});
+})();
+</script>
+<div id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="pop-t" style="position:fixed;inset:0;background:rgba(11,23,71,.6);z-index:60;align-items:center;justify-content:center;padding:16px">
+<div style="background:#fff;color:#0B1747;border-radius:20px;width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow-y:auto;padding:24px;box-sizing:border-box;position:relative;font-family:'Plus Jakarta Sans',system-ui,sans-serif">
+<button type="button" id="pop-x" aria-label="Fechar" style="position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:transparent;font-size:28px;line-height:1;color:#5B6584;cursor:pointer">&times;</button>
+<span style="background:#FFC727;font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px">GRÁTIS</span>
+<h2 id="pop-t" style="margin:12px 0 6px;font-size:24px;font-weight:800;line-height:1.15">Antes de ir: quer testar o app grátis?</h2>
+<p style="margin:0 0 16px;color:#3B4568">6 assuntos completos liberados, incluindo a Lei 7.498 e a fiscalização, com itens de Certo ou Errado corrigidos na hora. É só deixar seu nome e WhatsApp.</p>
+<form id="popf" style="display:flex;flex-direction:column;gap:12px" novalidate>
+<label style="display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px">Nome<input name="nome" required autocomplete="name" style="font:inherit;font-weight:400;font-size:16px;padding:12px 14px;border:1.5px solid #C9D2F2;border-radius:12px"></label>
+<label style="display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px">WhatsApp com DDD<input name="whatsapp" type="tel" required inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" style="font:inherit;font-weight:400;font-size:16px;padding:12px 14px;border:1.5px solid #C9D2F2;border-radius:12px"></label>
+<input name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#3B4568"><input name="aceite" type="checkbox" required style="width:20px;height:20px;margin-top:1px;flex-shrink:0">Aceito receber avisos sobre o concurso do Coren-SP pelo WhatsApp. Posso pedir para sair quando quiser.</label>
+<button type="submit" style="background:#FFC727;color:#0B1747;font:inherit;font-weight:800;font-size:17px;border:0;padding:16px 22px;border-radius:14px;min-height:48px;cursor:pointer;box-shadow:0 5px 0 #D9A400">Quero testar o app grátis</button>
+<p id="popm" role="status" style="margin:0;font-size:15px;color:#B42318"></p>
+<button type="button" id="pop-n" style="background:transparent;border:0;color:#5B6584;font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;min-height:44px">Agora não, quero ver o preço</button>
+</form>
+<div id="popok" hidden style="background:#E8EDFD;border-radius:16px;padding:20px;flex-direction:column;gap:12px">
+<b style="font-size:20px">Pronto! Seu teste grátis está liberado.</b>
+<span style="color:#3B4568">Se o app não abriu sozinho, toque no botão abaixo.</span>
+<a id="popa" href="/app-coren/?teste=coren-enf" style="background:#1D3FD8;color:#fff;font-weight:800;text-decoration:none;padding:14px 22px;border-radius:14px;text-align:center">Abrir o app agora</a>
+</div>
+</div></div>
+<script>
+(function(){
+  var CG='coren-enf',APP='/app-coren/?teste='+CG;
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+  function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){return null;}}
+  var pop=document.getElementById('pop'),f=document.getElementById('popf'),m=document.getElementById('popm');
+  function fecha(){pop.style.display='none';}
+  function mostra(){pop.hidden=false;pop.style.display='flex';}
+  function auto(){ if(window.__vslAtivo||ls('cnm_lead_'+CG)||ss('cnm_pop'))return; ss('cnm_pop','1'); document.getElementById('pop-t').textContent='Antes de ir: quer testar o app grátis?'; mostra(); }
+  document.getElementById('pop-x').onclick=fecha; document.getElementById('pop-n').onclick=fecha;
+  pop.addEventListener('click',function(e){if(e.target===pop)fecha();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pop.style.display==='flex')fecha();});
+  setTimeout(auto,60000);
+  document.addEventListener('mouseout',function(e){ if(!e.relatedTarget&&e.clientY<=0) auto(); });
+  // os botões de "testar o app" passam pelo formulário (quem já deixou o contato vai direto)
+  document.querySelectorAll('a[href^="/app-coren/?teste="]').forEach(function(a){ if(a.id==='popa')return;
+    a.removeAttribute('onclick');
+    a.addEventListener('click',function(e){ if(ls('cnm_lead_'+CG))return; e.preventDefault(); document.getElementById('pop-t').textContent='Teste o app grátis'; mostra(); }); });
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var d={nome:f.nome.value.trim(),whatsapp:f.whatsapp.value,email:'',aceite:f.aceite.checked,site:f.site.value,cargo:CG};
+    if(!d.nome){m.textContent='Digite seu nome.';return;}
+    if(d.whatsapp.replace(/\D/g,'').length<10){m.textContent='Confira seu WhatsApp com DDD.';return;}
+    if(!d.aceite){m.textContent='Marque a caixinha de aceite para liberar o teste.';return;}
+    m.textContent=''; var b=f.querySelector('button[type=submit]'); b.disabled=true; b.textContent='Abrindo o app...';
+    try{fbq('track','Lead',{content_name:'teste app '+CG})}catch(x){} try{clarity('event','teste_gratis')}catch(x){}
+    ls('cnm_lead_'+CG,'1');
+    try{fetch('https://entrega-caneta.vercel.app/api/lead',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).catch(function(){});}catch(x){}
+    var url=APP+'&n='+encodeURIComponent(d.nome.split(' ')[0]); document.getElementById('popa').href=url;
+    setTimeout(function(){ f.style.display='none'; var ok=document.getElementById('popok'); ok.hidden=false; ok.style.display='flex'; location.href=url; },700);
+  });
 })();
 </script>
 </body>
