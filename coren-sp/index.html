@@ -357,23 +357,15 @@ clarity('set','cargo','Coren-SP Assistente Administrativo');
     <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Pediu o reembolso dentro desse prazo, devolvemos 100% do valor.</p></details>
     <details><summary>É material oficial do Coren-SP ou da Quadrix?</summary><p>Não. É um material independente, feito a partir do edital publicado e de provas anteriores da banca.</p></details>
   </div>
-  <p style="text-align:center;margin-top:24px" class="muted">Quer ver antes? <a href="#amostra">Baixe a amostra grátis</a>. Ficou com alguma dúvida? Fale no WhatsApp <b style="color:var(--navy);user-select:all">(18) 97604-2684</b></p>
+  <p style="text-align:center;margin-top:24px" class="muted">Quer ver antes? <a href="/app-coren/?teste=coren-adm">Teste o app grátis</a>. Ficou com alguma dúvida? Fale no WhatsApp <b style="color:var(--navy);user-select:all">(18) 97604-2684</b></p>
   <p style="text-align:center;margin-top:18px"><a class="btn" href="#oferta">Quero o kit por R$ 47,90</a></p>
 </div></section>
 
 <section id="amostra" style="padding-top:0"><div class="wrap"><div class="amo">
   <p class="kick">Ainda em dúvida?</p>
-  <h2>Baixe uma amostra grátis</h2>
-  <p class="muted" style="margin:6px 0 0">Um assunto completo da apostila e 20 itens do Caderno com gabarito comentado, para você ver como é o material.</p>
-  <form id="fAmo" novalidate>
-    <input type="text" name="nome" placeholder="Seu nome" autocomplete="given-name">
-    <input type="tel" name="whatsapp" placeholder="WhatsApp com DDD" autocomplete="tel" inputmode="tel">
-    <input type="text" name="site" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-    <label class="ac"><input type="checkbox" name="aceite"> Aceito receber a amostra e avisos sobre o concurso do Coren-SP pelo WhatsApp. Posso pedir para sair quando quiser.</label>
-    <div class="msg" id="amoMsg"></div>
-    <button class="btn sec" type="submit">Quero a amostra grátis</button>
-  </form>
-  <div class="ok" id="amoOk" hidden><b>Pronto!</b> Sua amostra está liberada.<br><a class="btn" style="margin-top:12px" href="amostra-gratis-coren-sp.pdf" target="_blank" rel="noopener">Abrir a amostra (PDF)</a><br><a class="btn sec" style="margin-top:10px" href="/app-coren/?teste=coren-adm">Testar o app grátis</a></div>
+  <h2>Teste o app grátis</h2>
+  <p class="muted" style="margin:6px 0 14px">5 assuntos completos liberados, com teoria e itens de Certo ou Errado corrigidos na hora. Sem senha: é só deixar seu nome e WhatsApp.</p>
+  <a class="btn sec full" href="/app-coren/?teste=coren-adm">Testar o app agora</a>
 </div></div></section>
 
 <footer><div class="wrap">caneta na mão · Material independente, sem vínculo com o Coren-SP, o Cofen ou o Instituto Quadrix.<br>WhatsApp (18) 97604-2684 · suporte.canetanamao@gmail.com</div></footer>
@@ -385,19 +377,6 @@ clarity('set','cargo','Coren-SP Assistente Administrativo');
   var d=Math.max(0,Math.ceil((prova-now)/864e5));
   document.querySelectorAll('.js-dias').forEach(function(e){e.textContent=d;});
   if(now>fim){document.querySelectorAll('.js-insc').forEach(function(e){e.innerHTML='<b>07/03</b><span>prova à tarde</span>';});}
-  var f=document.getElementById('fAmo'); if(!f) return;
-  f.addEventListener('submit',function(ev){
-    ev.preventDefault(); var m=document.getElementById('amoMsg');
-    var dd={nome:f.nome.value.trim(),whatsapp:f.whatsapp.value,email:'',aceite:f.aceite.checked,site:f.site.value,cargo:'coren-adm'};
-    if(!dd.nome){m.textContent='Digite seu nome.';return;}
-    if(dd.whatsapp.replace(/\D/g,'').length<10){m.textContent='Confira seu WhatsApp com DDD.';return;}
-    if(!dd.aceite){m.textContent='Marque a caixinha de aceite para receber a amostra.';return;}
-    m.textContent='';
-    try{fbq('track','Lead',{content_name:'amostra coren-adm'})}catch(x){}
-    try{localStorage.setItem('cnm_lead_coren-adm','1')}catch(x){}
-    try{fetch('https://entrega-caneta.vercel.app/api/lead',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(dd)}).catch(function(){});}catch(x){}
-    f.style.display='none'; document.getElementById('amoOk').hidden=false;
-  });
 })();
 </script>
 <style>
