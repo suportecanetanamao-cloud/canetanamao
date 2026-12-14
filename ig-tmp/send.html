@@ -1,9 +1,0 @@
-<!doctype html><meta charset="utf-8"><title>envio</title><body>enviando...<script>
-const names = ["carrossel-assistente-1", "carrossel-assistente-2", "carrossel-assistente-3", "carrossel-assistente-4", "carrossel-assistente-5", "carrossel-assistente-6", "carrossel-enfermeiro-1", "carrossel-enfermeiro-2", "carrossel-enfermeiro-3", "carrossel-enfermeiro-4", "carrossel-enfermeiro-5", "carrossel-enfermeiro-6", "certo-ou-errado-assistente-1", "certo-ou-errado-assistente-2", "certo-ou-errado-enfermeiro-1", "certo-ou-errado-enfermeiro-2", "story-assistente-1", "story-assistente-2", "story-enfermeiro-1", "story-enfermeiro-2"];
-(async()=>{
-  const files=[];
-  for(const n of names){ const b=await (await fetch(n+'.jpg')).blob(); files.push(new File([b], n+'.jpg', {type:'image/jpeg'})); }
-  if(window.opener){ window.opener.postMessage({__ig:1, files}, 'https://business.facebook.com'); document.body.textContent='ok '+files.length; setTimeout(()=>window.close(),1500); }
-  else document.body.textContent='sem opener';
-})();
-</script>
