@@ -206,6 +206,10 @@ footer{padding-block:36px 110px;font-size:13px;color:var(--ink3);text-align:cent
 .hero .ok li:before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:2px}
 .vsl{box-shadow:0 18px 40px rgba(11,23,71,.25)}
 .vsl-cta small{color:var(--ink3)}
+
+/* som pequeno no canto (16/12) */
+.vsl-som{left:12px;top:auto;bottom:16px;transform:none;min-width:0;width:46px;height:46px;padding:0;border-radius:50%;background:rgba(11,23,71,.82);color:#fff;font-size:22px;animation:none;box-shadow:0 4px 12px rgba(11,23,71,.3);flex-direction:row;gap:0;justify-content:center}
+.vsl-som span{font-size:22px}
 </style>
 <!-- Meta Pixel + Microsoft Clarity -->
 <script>
@@ -234,7 +238,7 @@ clarity('set','cargo','Coren-SP Assistente Administrativo');
   </div>
   <div class="vslw">
 <div class="vsl" id="vsl"><video id="vslv" src="vsl.mp4" poster="vsl.jpg" muted playsinline preload="none"></video>
-<button class="vsl-som" id="vsls" type="button"><span>🔊</span>Toque para ouvir<small>o vídeo começa do início</small></button>
+<button class="vsl-som" id="vsls" type="button" aria-label="Ligar ou desligar o som"><span id="vsli">🔇</span></button>
 <div class="vsl-pause"><b>▶</b></div><div class="vsl-bar"><i id="vslb"></i></div></div>
 <div class="vsl-cta" id="vslc"><a class="btn" href="https://lastlink.com/p/C4369346E/checkout-payment/">Quero o kit por R$ 47,90 ›</a><small>🔒 Garantia de 7 dias · Acesso na hora no Pix</small></div>
 </div>
@@ -431,12 +435,15 @@ x.addEventListener('click',function(e){e.stopPropagation();m.classList.remove('o
 <script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="lastlink.com"]');if(!a)return;try{fbq('track','InitiateCheckout',{value:47.9,currency:'BRL',content_category:'coren-adm'})}catch(x){}try{clarity('event','clicou_comprar_coren')}catch(x){}},true);</script>
 <script>
 (function(){
-var w=document.getElementById('vsl'),v=document.getElementById('vslv'),s=document.getElementById('vsls'),b=document.getElementById('vslb'),c=document.getElementById('vslc');
-if(!w)return;var CTA=42.3,som=false,mk={},mu={};
+var w=document.getElementById('vsl'),v=document.getElementById('vslv'),s=document.getElementById('vsls'),b=document.getElementById('vslb'),c=document.getElementById('vslc'),ic=document.getElementById('vsli');
+if(!w)return;var CTA=42.3,som=false,tA=0,mk={},mu={};
 function ev(n){try{if(window.fbq)fbq('trackCustom',n)}catch(e){}try{if(window.clarity)clarity('event',n)}catch(e){}}
-function ativar(e){if(e)e.stopPropagation();som=true;window.__vslAtivo=1;s.style.display='none';v.muted=false;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});w.classList.remove('pausado');ev('VSL_som')}
-s.addEventListener('click',ativar);
-w.addEventListener('click',function(){if(!som){ativar();return}if(v.paused){v.play();w.classList.remove('pausado')}else{v.pause();w.classList.add('pausado')}});
+function ativar(e){if(e)e.stopPropagation();tA=Date.now();som=true;window.__vslAtivo=1;v.muted=false;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){});w.classList.remove('pausado');ic.textContent='🔊';ev('VSL_som')}
+function toque(e){if(e)e.stopPropagation();if(Date.now()-tA<700)return;if(!som){ativar();return}v.muted=!v.muted;ic.textContent=v.muted?'🔇':'🔊';if(!v.muted&&v.paused){v.play();w.classList.remove('pausado')}ev(v.muted?'VSL_desligou_som':'VSL_religou_som')}
+function primeiro(){if(som)return;var r=w.getBoundingClientRect();if(r.top<window.innerHeight&&r.bottom>0){ativar();['touchend','click'].forEach(function(t){document.removeEventListener(t,primeiro,true)})}}
+['touchend','click'].forEach(function(t){document.addEventListener(t,primeiro,true)});
+s.addEventListener('click',toque);
+w.addEventListener('click',function(){if(Date.now()-tA<700)return;if(!som){ativar();return}if(v.paused){v.play();w.classList.remove('pausado')}else{v.pause();w.classList.add('pausado')}});
 v.addEventListener('timeupdate',function(){var d=v.duration||52.4,x=Math.min(1,v.currentTime/d);b.style.width=(100*(1-Math.pow(1-x,2.2)))+'%';
  if(!som){var r=v.getBoundingClientRect();if(r.top<window.innerHeight&&r.bottom>0)[25,50,75,95].forEach(function(m){if(x*100>=m&&!mu[m]){mu[m]=1;ev('VSL_mudo_'+m)}});return}
  if(v.currentTime>=CTA&&!c.classList.contains('on')){c.classList.add('on');ev('VSL_cta')}
