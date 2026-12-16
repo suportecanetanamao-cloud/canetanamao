@@ -210,6 +210,31 @@ footer{padding-block:36px 110px;font-size:13px;color:var(--ink3);text-align:cent
 /* som pequeno no canto (16/12) */
 .vsl-som{left:12px;top:auto;bottom:16px;transform:none;min-width:0;width:46px;height:46px;padding:0;border-radius:50%;background:rgba(11,23,71,.82);color:#fff;font-size:22px;animation:none;box-shadow:0 4px 12px rgba(11,23,71,.3);flex-direction:row;gap:0;justify-content:center}
 .vsl-som span{font-size:22px}
+
+/* mockup + ficha + assuntos (16/12) */
+.mock{position:relative;height:210px;margin:22px 0 4px;max-width:360px}
+.mock img{position:absolute;border-radius:6px;box-shadow:0 14px 30px rgba(11,23,71,.28)}
+.mock .b1{left:0;top:18px;width:128px;transform:none}
+.mock .b2{left:78px;top:6px;width:128px}
+.mock .ph{right:18px;top:0;width:104px;border-radius:16px;border:5px solid #0B1747;background:#0B1747}
+.mock .tag{position:absolute;left:0;bottom:-2px;background:#0B1747;color:#fff;font-weight:800;font-size:12px;border-radius:8px;padding:5px 9px}
+.ficha{margin-top:30px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.ficha h3{margin:0;padding:14px 18px;background:#EAF0FF;font-size:17px}
+.ficha table{width:100%;border-collapse:collapse;font-size:15px}
+.ficha th,.ficha td{text-align:left;padding:10px 18px;border-top:1px solid var(--line);vertical-align:top}
+.ficha th{width:38%;color:var(--ink3);font-weight:700}
+.ficha td{font-weight:700;color:var(--navy)}
+.asst{margin-top:26px}
+.asst h3{font-size:19px;margin:0 0 4px}
+.asst>p{margin:0 0 12px;color:var(--ink3);font-size:15px}
+.asst details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:8px}
+.asst summary{list-style:none;cursor:pointer;padding:14px 44px 14px 16px;font-weight:800;position:relative;display:flex;justify-content:space-between;gap:10px}
+.asst summary::-webkit-details-marker{display:none}
+.asst summary:after{content:"+";position:absolute;right:16px;top:12px;font-size:20px;color:var(--blue)}
+.asst details[open] summary:after{content:"−"}
+.asst summary span{color:var(--blue);font-weight:700;font-size:14px;white-space:nowrap}
+.asst ol{margin:0;padding:0 16px 14px 36px;font-size:15px;color:var(--ink2)}
+.asst li{margin:4px 0}.asst li small{color:var(--ink3)}
 </style>
 <!-- Meta Pixel + Microsoft Clarity -->
 <script>
@@ -232,9 +257,10 @@ clarity('set','cargo','Coren-SP Enfermeiro');
     <div class="pill"><span>Concurso <b>Coren-SP</b> · Inscrições até 11/01</span></div>
     <h1>Enfermeiro no Coren-SP: salário de até <em>R$ 10.692</em></h1>
     <p class="lead">Kit para Enfermeiro Fiscal (407) e Apoio (406): app de estudo + apostila do edital, no Certo ou Errado que a banca Quadrix cobra.</p>
-    <ul class="ok"><li>1.610 itens corrigidos na hora, com comentário</li><li>Apostila de 96 páginas com o edital inteiro</li><li>Abre no celular, sem instalar nada</li></ul>
+    <ul class="ok"><li>1.610 itens corrigidos na hora, com comentário</li><li>Apostila de 96 páginas com o edital inteiro</li><li>Abre no celular, sem instalar nada</li><li>Acesso vitalício e atualizações grátis</li></ul>
+    <div class="mock" aria-hidden="true"><img class="b1" src="img/capa-caderno.webp" alt=""><img class="b2" src="img/capa-apostila.webp" alt=""><img class="ph" src="img/app-questao.webp" alt=""><span class="tag">App + Apostila + Caderno</span></div>
     <div class="cta"><a class="btn" href="https://lastlink.com/p/CF0D65BE5/checkout-payment/">Quero o kit por R$ 57,90</a></div>
-    <div class="safe">de <s>R$ 97</s> · Garantia de 7 dias · Acesso na hora no Pix</div>
+    <div class="safe">de <s>R$ 97</s> · ou em até 6x no cartão · Garantia de 7 dias · Acesso na hora</div>
   </div>
   <div class="vslw">
 <div class="vsl" id="vsl"><video id="vslv" src="vsl.mp4" poster="vsl.jpg" muted playsinline preload="none"></video>
@@ -317,6 +343,9 @@ clarity('set','cargo','Coren-SP Enfermeiro');
     <div><span class="n">Complementares · 30 itens</span><h3>Office e Inteligência Artificial</h3><ul><li>Word, Excel e PowerPoint</li><li>IA generativa e prompts</li><li>Uso responsável de IA no serviço público</li></ul></div>
     <div><span class="n">Específicos · 50 itens</span><h3>A parte que mais pesa</h3><ul><li>Lei 7.498/1986, Decreto 94.406/1987 e Código de Ética (Res. 564/2017)</li><li>Processo de Enfermagem (Res. 736/2024) e dimensionamento (PN 1/2024)</li><li>Fiscalização (Res. 725/2023), conciliação (Res. 810/2026) e processo ético (Res. 706/2022)</li><li>Segurança do paciente (RDC 36/2013), registros (Res. 514/2016 e 754/2024), Lei 5.905, LAI e LGPD</li></ul></div>
   </div>
+
+  <div class="ficha"><h3>Ficha técnica</h3><table><tr><th>Concurso</th><td>Coren-SP</td></tr><tr><th>Cargos</th><td>Enfermeiro Fiscal (407) e Enfermeiro Apoio (406)</td></tr><tr><th>Escolaridade</th><td>Ensino superior em Enfermagem</td></tr><tr><th>Banca</th><td>Instituto Quadrix</td></tr><tr><th>Edital</th><td>Nº 1/2026</td></tr><tr><th>Data da prova</th><td>07/03/2027</td></tr><tr><th>Conteúdo</th><td>5 matérias · 39 assuntos · 1.610 itens Certo ou Errado comentados</td></tr><tr><th>Formato</th><td>App (celular ou computador) + Apostila em PDF (96 p.) + Caderno de Questões em PDF (112 p.)</td></tr><tr><th>Entrega</th><td>No seu e-mail, logo após o pagamento</td></tr><tr><th>Acesso</th><td>Vitalício, com atualizações grátis</td></tr><tr><th>Garantia</th><td>7 dias</td></tr></table></div>
+  <div class="asst"><h3>O que você vai estudar</h3><p>5 matérias e 39 assuntos do edital. Toque para ver cada um.</p><details><summary>Língua Portuguesa<span>4 assuntos</span></summary><ol><li>Interpretação de textos <small>· 87 itens</small></li><li>Gramática: classes, sintaxe, concordância, regência, crase e pontuação <small>· 117 itens</small></li><li>Reescrita, coesão e substituição de trechos <small>· 77 itens</small></li><li>Redação oficial <small>· 25 itens</small></li></ol></details><details><summary>Raciocínio Lógico e Matemática<span>4 assuntos</span></summary><ol><li>Matemática básica, porcentagem, razão, proporção e juros <small>· 68 itens</small></li><li>Lógica: proposições, conectivos e argumentação <small>· 42 itens</small></li><li>Contagem e probabilidade <small>· 52 itens</small></li><li>Estatística básica, gráficos e tabelas <small>· 18 itens</small></li></ol></details><details><summary>Noções de Informática<span>4 assuntos</span></summary><ol><li>Hardware, software e Windows 10/11 <small>· 20 itens</small></li><li>Internet, redes, navegadores, e-mail, Teams e Meet <small>· 43 itens</small></li><li>Arquivos, pastas, compactação e nuvem (OneDrive e Google Drive) <small>· 29 itens</small></li><li>Segurança da informação, golpes e backup <small>· 38 itens</small></li></ol></details><details><summary>Office e Inteligência Artificial<span>4 assuntos</span></summary><ol><li>Microsoft Word <small>· 25 itens</small></li><li>Microsoft Excel <small>· 23 itens</small></li><li>Microsoft PowerPoint <small>· 8 itens</small></li><li>Inteligência Artificial generativa e prompts <small>· 41 itens</small></li></ol></details><details><summary>Conhecimentos Específicos<span>23 assuntos</span></summary><ol><li>Administração Pública: princípios, ética e improbidade <small>· 93 itens</small></li><li>Código de Ética dos Empregados do Sistema Cofen (Res. 507/2016) <small>· 48 itens</small></li><li>Assédio moral, sexual e discriminação (Res. Cofen 768/2024) <small>· 40 itens</small></li><li>Atendimento ao público e acessibilidade (Lei 13.146/2015) <small>· 40 itens</small></li><li>Lei de Acesso à Informação (Lei 12.527/2011) <small>· 46 itens</small></li><li>LGPD (Lei 13.709/2018) <small>· 30 itens</small></li><li>Licitações e contratos (Lei 14.133/2021) <small>· 65 itens</small></li><li>Sistema Cofen/Coren: Lei 5.905/1973 <small>· 49 itens</small></li><li>Inscrição e registro profissional (Res. Cofen 769/2024) <small>· 96 itens</small></li><li>Registro de empresas (Res. Cofen 721/2023) <small>· 31 itens</small></li><li>ART e CRT (Res. Cofen 782/2025) <small>· 35 itens</small></li><li>Lei 7.498/1986 e Decreto 94.406/1987 <small>· 21 itens</small></li><li>Código de Ética dos Profissionais de Enfermagem (Res. 564/2017) <small>· 28 itens</small></li><li>Processo de Enfermagem (Res. 736/2024) e teorias <small>· 19 itens</small></li><li>Piso salarial e repouso (Leis 14.434/2022 e 14.602/2023) <small>· 9 itens</small></li><li>Poder de polícia, fiscalização (Res. 725/2023) e interdição ética (Res. 565/2017) <small>· 32 itens</small></li><li>Planejamento e execução da fiscalização e dimensionamento (PN 1/2024) <small>· 33 itens</small></li><li>Conciliação na fiscalização (Res. 810/2026) <small>· 24 itens</small></li><li>Processo ético (Res. 706/2022), Comissões de Ética (Res. 792/2025), desagravo e PAD <small>· 46 itens</small></li><li>Segurança do paciente (RDC 36/2013), biossegurança e IRAS <small>· 38 itens</small></li><li>Registros de enfermagem e prontuário eletrônico (Res. 514/2016 e 754/2024) <small>· 19 itens</small></li><li>Comunicação técnica, educação em saúde, processos e dados <small>· 15 itens</small></li><li>Enfermagem assistencial (clínica, urgência, cirúrgica, infecto, pediatria, mulher) <small>· 40 itens</small></li></ol></details></div>
 </div></section>
 
 <section class="sal"><div class="wrap grid">
@@ -349,7 +378,7 @@ clarity('set','cargo','Coren-SP Enfermeiro');
     </ul>
     
     <div class="bump"><b>Opcional no pagamento:</b> adicione o <b>Treino de Discursiva do Enfermeiro</b> por mais R$ 9,90, com 10 estudos de caso de enfermagem com resposta-modelo, checklist de correção e folha de 30 linhas. A discursiva elimina quem tira menos de 50.</div>
-    <div class="urg">⏳ Faltam <b class="js-dias" style="margin:0 4px">89</b> dias para a prova. Quanto antes começar, mais revisões dá tempo de fazer.</div><div class="pr"><div class="muted">de <s>R$ 97,00</s> por apenas</div><div class="price"><small>R$</small> 57,90</div><div class="muted" style="margin-bottom:16px">no Pix ou no cartão</div><a class="btn full" href="https://lastlink.com/p/CF0D65BE5/checkout-payment/">Quero o kit completo agora</a><div class="safe">Pagamento seguro · Acesso no e-mail logo após o pagamento</div></div>
+    <div class="urg">⏳ Faltam <b class="js-dias" style="margin:0 4px">89</b> dias para a prova. Quanto antes começar, mais revisões dá tempo de fazer.</div><div class="pr"><div class="muted">de <s>R$ 97,00</s> por apenas</div><div class="price"><small>R$</small> 57,90</div><div class="muted" style="margin-bottom:16px">no Pix ou em até 6x no cartão</div><a class="btn full" href="https://lastlink.com/p/CF0D65BE5/checkout-payment/">Quero o kit completo agora</a><div class="safe">Pagamento seguro · Acesso no e-mail logo após o pagamento</div></div>
   </div>
   <div class="gar"><div class="seal">7 DIAS</div><div><b>Garantia de 7 dias.</b> Se não gostar, peça o reembolso dentro de 7 dias e devolvemos 100% do valor, sem perguntas.</div></div>
 </div></section>
