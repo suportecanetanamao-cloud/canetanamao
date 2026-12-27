@@ -368,7 +368,7 @@ clarity('set','cargo','Fisioterapeuta');clarity('set','concurso','Penapolis');
 <script>
 function sugereEmail(e){e=(e||"").trim().toLowerCase();var m=e.match(/^([^@\s]+)@([^@\s]+)$/);if(!m)return "";var u=m[1],d=m[2];var OK=["gmail.com","hotmail.com","hotmail.com.br","outlook.com","outlook.com.br","live.com","yahoo.com","yahoo.com.br","icloud.com","bol.com.br","uol.com.br","terra.com.br","msn.com"];if(OK.indexOf(d)>=0)return "";var FIX={"gmail.com.br":"gmail.com","gmail.br":"gmail.com","gmail":"gmail.com","hotmail":"hotmail.com","hotmail.br":"hotmail.com","outlook":"outlook.com","yahoo":"yahoo.com.br","icloud":"icloud.com","icloud.com.br":"icloud.com"};if(FIX[d])return u+"@"+FIX[d];function lev(a,b){var p=[],i,j;for(j=0;j<=b.length;j++)p[j]=j;for(i=1;i<=a.length;i++){var q=[i];for(j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]==b[j-1]?0:1));p=q;}return p[b.length];}var best="",bd=9;OK.forEach(function(k){var x=lev(d,k);if(x<bd){bd=x;best=k;}});if(bd>0&&bd<=2)return u+"@"+best;return "";}
 (function(){
-var K={'pen-fisio':{nome:'Fisioterapeuta',v:47.90}};
+var K={'pen-fisio':{nome:'Fisioterapeuta',v:47.90}};var VC=0;
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
 function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v);}catch(e){return null;}}
 var c='pen-fisio';
@@ -401,8 +401,8 @@ document.querySelectorAll('.form-amostra').forEach(function(f){
 var bar=document.getElementById('bar'),of=document.getElementById('oferta'),hv=document.querySelector('.hero');
 function chk(){var r=hv.getBoundingClientRect(),o=of.getBoundingClientRect(),vh=window.innerHeight;bar.classList.toggle('on',r.bottom<vh*0.35&&!(o.top<vh&&o.bottom>0));}
 window.addEventListener('scroll',chk,{passive:true});window.addEventListener('resize',chk);chk();
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="lastlink.com"]');if(!a)return;
- try{fbq('track','InitiateCheckout',{value:K[c].v,currency:'BRL',content_category:c})}catch(x){}try{clarity('event','clicou_comprar_'+c)}catch(x){}},true);
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="lastlink.com"]');if(!a)return;var cp=/COMPLETO|completo/.test(a.closest('.ob')?a.closest('.ob').dataset.of||'':'');
+ try{fbq('track','InitiateCheckout',{value:cp?VC:K[c].v,currency:'BRL',content_category:cp?c+'-completo':c})}catch(x){}try{clarity('event','clicou_comprar_'+c)}catch(x){}},true);
 })();
 </script>
 <!-- WA flutuante -->

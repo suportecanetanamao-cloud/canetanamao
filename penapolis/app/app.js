@@ -8,6 +8,9 @@ const $app = document.getElementById("app");
 let sb = null, user = null, cargos = [], cargo = null, C = null, P = null, BY = {}, ASQ = {}, saveT = null;
 let ACC = [], TRIAL = false, PLANO = false, AUDIO = false, BASES = [], GUEST = false, NOME_ACESSO = "", INSTALL = null;
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); INSTALL = e; });
+// Prova de Penápolis (GL): LP 10 × 3 pts, MA 5 × 2, CG 5 × 2, CE 10 × 5 = 100. Passa com 50 no total e 25 nos Específicos.
+const SIM_FMT = [["LP", 10, 3], ["MA", 5, 2], ["CG", 5, 2], ["CE", 10, 5]];
+function simNota(res) { let t = 0, ce = 0; Object.entries(res).forEach(([id, x]) => { const f = SIM_FMT.find(z => z[0] === (BY[id] || {}).m); if (f && x.ok) { t += f[2]; if (f[0] === "CE") ce += f[2]; } }); return { t, ce, passa: t >= 50 && ce >= 25 }; }
 const base = c => c.replace(/-(amostra|plano|audio)$/, "");
 let SES = null; // sessão de questões em andamento
 
@@ -409,7 +412,7 @@ function startSession(mode, arg) {
   else if (mode === "sim") {
     title = "Simulado"; const pool = {};
     Object.values(BY).forEach(q => { (pool[q.m] = pool[q.m] || []).push(q.id); });
-    ["LP", "RL", "CG", "CE"].forEach(m => { const p = (pool[m] || []).sort(() => Math.random() - .5); ids.push(...p.slice(0, 10)); });
+    SIM_FMT.forEach(([m, n]) => { const p = (pool[m] || []).sort(() => Math.random() - .5); ids.push(...p.slice(0, n)); });
   }
   let codes = [];
   if (mode === "f") { ids = pick(ASQ[arg] || [], FASE_N); title = "Fase · " + (AS[arg] ? AS[arg].titulo : ""); }
@@ -513,9 +516,10 @@ function summary() {
     const first = !P.blk[S.arg]; P.blk[S.arg] = { ok, n: r.length, t: Date.now() }; if (first) addXP(XP.bloco);
     top = `<div class="cele">🎁</div><div class="kick">Baú aberto!</div>`; msg = "Revisar o bloco inteiro de uma vez é o que faz a matéria grudar."; btns = cont + errs;
   } else {
-    if (S.mode === "sim") { P.sims = P.sims || []; P.sims.push({ t: Date.now(), ok, n: S.ids.length }); }
+    let nt = null;
+    if (S.mode === "sim") { nt = simNota(S.res); P.sims = P.sims || []; P.sims.push({ t: Date.now(), ok, n: S.ids.length, pts: nt.t, ce: nt.ce }); }
     top = `<div class="kick">${esc(S.title)}</div>`;
-    msg = pct(ok, r.length) >= 70 ? "Mandou bem! Na revisão, refaça só as erradas." : pct(ok, r.length) >= 50 ? "Bom caminho. As erradas foram para o seu caderno de erros." : "Volte na teoria e refaça as erradas amanhã.";
+    msg = nt ? `Sua nota: <b>${nt.t} de 100</b> (Específicos: ${nt.ce} de 50). ${nt.passa ? "Pelos critérios do edital, você passaria! 🎉" : "Para passar: 50 pontos no total e 25 nos Específicos."}` : pct(ok, r.length) >= 70 ? "Mandou bem! Na revisão, refaça só as erradas." : pct(ok, r.length) >= 50 ? "Bom caminho. As erradas foram para o seu caderno de erros." : "Volte na teoria e refaça as erradas amanhã.";
     btns = (r.length - ok ? `<a class="btn y full" href="#/erros">Ver as erradas</a>` : "") + (S.mode === "a" ? `<a class="btn w full" href="#/a/${S.arg}">Voltar ao assunto</a>` : `<a class="btn w full" href="#/hoje">Voltar para a Trilha</a>`);
   }
   save();
@@ -588,8 +592,8 @@ function viewProgresso() {
   ${mats}
   <h2 class="sec">Conquistas</h2>${medalhasHtml()}
   <h2 class="sec">Pontos fracos</h2>${weak.length ? weak.map(x => asRow(x.a)).join("") : '<p class="muted">Faça pelo menos 3 questões de um assunto para aparecer aqui.</p>'}
-  <h2 class="sec">Simulado</h2><div class="card"><div style="font-weight:800">40 questões, 10 de cada matéria, como na prova</div><p class="muted">Sorteadas do Caderno. Para passar: 20 acertos e pelo menos 1 em cada matéria.</p>${TRIAL ? `<a class="btn g full" href="${esc(C.checkout || C.site || CFG.SITE)}" target="_blank" rel="noopener">🔒 Disponível no kit completo</a>` : `<a class="btn b full" href="#/q/sim/novo">Fazer um simulado</a>`}
-  ${sims.length ? `<div class="muted" style="margin-top:12px">${sims.map(s => `${new Date(s.t).toLocaleDateString("pt-BR")}: <b>${s.ok}/${s.n}</b>`).join(" · ")}</div>` : ""}</div>
+  <h2 class="sec">Simulado</h2><div class="card"><div style="font-weight:800">30 questões, como na prova de Penápolis</div><p class="muted">10 de Português, 5 de Matemática, 5 de Conhecimentos Gerais e 10 de Específicos, sorteadas do Caderno, com a nota calculada pelos pesos do edital. Para passar: 50 pontos no total e 25 nos Específicos.</p>${TRIAL ? `<a class="btn g full" href="${esc(C.checkout || C.site || CFG.SITE)}" target="_blank" rel="noopener">🔒 Disponível no kit completo</a>` : `<a class="btn b full" href="#/q/sim/novo">Fazer um simulado</a>`}
+  ${sims.length ? `<div class="muted" style="margin-top:12px">${sims.map(s => `${new Date(s.t).toLocaleDateString("pt-BR")}: <b>${s.pts != null ? s.pts + " pts" : s.ok + "/" + s.n}</b>`).join(" · ")}</div>` : ""}</div>
   <a class="card task" href="#/perfil" style="margin-top:12px"><div class="ic">👤</div><div class="grow"><div class="t">PDFs, conta e ajuda</div><div class="muted">Ficam na aba Perfil</div></div><div class="go">›</div></a>`);
 }
 
@@ -730,9 +734,9 @@ async function abreAudio(n) {
 
 // ---------- materiais (PDFs) ----------
 function materiais() {
-  const itens = [["apostila", "📘", "Apostila completa", "Teoria dos assuntos do edital"], ["caderno", "📝", "Caderno de Questões", "Questões com gabarito comentado"], ["bonus", "🎁", "Bônus: reta final", "Edital verticalizado + roteiro da prova"]];
-  if (PLANO) itens.push(["plano", "🗓️", "Plano de estudos + simulados", "Cronograma até a prova"]);
-  if (TRIAL) return `<div class="card"><div style="font-weight:800">Apostila, caderno e bônus em PDF</div><p class="muted">Para ver no celular ou imprimir, com o seu nome. Disponível no kit completo.</p><a class="btn g full" href="${esc(C.checkout || C.site || CFG.SITE)}" target="_blank" rel="noopener">🔒 Desbloquear no kit completo</a></div>`;
+  const itens = [["apostila", "📘", "Apostila completa", "Teoria dos assuntos do edital"], ["caderno", "📝", "Caderno de Questões", "Questões com gabarito comentado"]];
+  if (PLANO) itens.push(["plano", "🗓️", "Reta final (Kit Completo)", "Plano dia a dia + 3 simulados + revisão de véspera"]);
+  if (TRIAL) return `<div class="card"><div style="font-weight:800">Apostila e caderno em PDF</div><p class="muted">Para ver no celular ou imprimir, com o seu nome. Disponível no kit completo.</p><a class="btn g full" href="${esc(C.checkout || C.site || CFG.SITE)}" target="_blank" rel="noopener">🔒 Desbloquear no kit completo</a></div>`;
   return `<div class="card"><p class="muted" style="margin-top:0">Abra para ler ou baixe para imprimir. Cada PDF sai com o seu nome no rodapé, de uso individual.</p><div class="stack">` +
     itens.map(([k, e, t, d]) => `<button class="pdfbtn" data-pdf="${k}"><span class="pe">${e}</span><span class="grow" style="text-align:left"><b>${t}</b><span class="muted" style="display:block;font-size:13px">${d}</span></span><span class="go">⬇</span></button>`).join("") + `</div></div>`;
 }
